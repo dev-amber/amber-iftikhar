@@ -131,7 +131,7 @@ export default function Contact() {
         </div>
 
         {/* Social Links */}
-        <div className="grid w-full items-start justify-center gap-4 sm:grid-cols-2 md:grid-cols-5">
+        <div className="grid w-full max-w-5xl grid-cols-2 items-stretch justify-center gap-4 md:grid-cols-5">
           {socials.map((social) => (
             <a
               key={social.name}
@@ -139,14 +139,16 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit my ${social.name}`}
-              className="group relative flex flex-col items-center gap-4 rounded-xl border border-white/10 bg-surface-container/70 p-6 text-center transition-all duration-200 hover:border-primary/40 hover:bg-surface-container-high hover:shadow-lg hover:shadow-primary/20"
+              className="group flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-surface-container/70 p-6 text-center transition-all duration-200 hover:border-primary/40 hover:bg-surface-container-high hover:shadow-lg hover:shadow-primary/20"
             >
+              {/* Centered Icon */}
               <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 to-primary/5 text-primary transition-all duration-200 group-hover:scale-110 group-hover:from-primary/20 group-hover:to-primary/10">
-                <div className="h-8 w-8">
+                <div className="flex h-8 w-8 items-center justify-center">
                   {social.icon}
                 </div>
               </div>
 
+              {/* Social Name */}
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-on-surface">
                 {social.name}
               </p>
