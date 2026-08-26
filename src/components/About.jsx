@@ -1,62 +1,69 @@
 import React from "react";
-import profile from "../Assets/profile.jpeg";
 
 export default function About() {
   return (
     <section id="about" className="my-section scroll-mt-24">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+      <div className="mx-auto max-w-4xl">
 
-        {/* About Text - Left Side */}
-        <div className="glass-panel rounded-xl p-lg">
-          <div className="text-on-surface-variant space-y-5">
+        {/* Section Heading */}
+        <div className="mb-8 text-center">
+          <p className="font-label-sm text-label-sm tracking-[0.2em] text-secondary uppercase">
+            About Me
+          </p>
 
-            <p>
-              I'm <strong>Amber Iftikhar</strong>, a Computer Science graduate
-              and aspiring <strong>Full-Stack Developer</strong>, passionate
-              about building modern, responsive, and scalable web applications.
-            </p>
-
-            <p>
-              I've built full-stack applications using React.js, Node.js,
-              Express.js, MongoDB, and REST APIs. Through projects such as
-              <strong> Mentolytics</strong>,{" "}
-              <strong>MultiVendor E-Shop</strong>, and{" "}
-              <strong>Prescripto</strong>, I've worked across frontend
-              development, backend APIs, database integration, authentication,
-              and deployment.
-            </p>
-
-            <div>
-              <h4 className="font-label-md text-label-md text-secondary">
-                Education
-              </h4>
-
-              <p className="font-label-sm text-label-sm text-on-surface-variant mt-2">
-                <strong>BS Computer Science</strong>
-              </p>
-
-              <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
-                University of Education, Township Campus, Lahore
-              </p>
-
-              <p className="font-label-sm text-label-sm text-on-surface-variant mt-1">
-                2022 – 2026
-              </p>
-            </div>
-
-          </div>
+          <h2 className="mt-2 text-3xl font-bold text-on-surface md:text-4xl">
+            Get to Know Me
+          </h2>
         </div>
 
-        {/* Image - Right Side */}
-        <div className="flex items-center justify-center">
-          <div className="glass-panel rounded-xl p-4 flex items-center justify-center">
-            <div className="relative w-48 h-48 md:w-56 md:h-56 animate-float">
-              <img
-                src={profile}
-                alt="Amber Iftikhar"
-                className="w-full h-full object-cover rounded-xl shadow-lg"
-              />
-            </div>
+        {/* About Content */}
+        <div className="glass-panel rounded-2xl p-6 text-center md:p-10">
+          <div className="space-y-5 leading-7 text-on-surface-variant">
+
+            <p>
+              I'm{" "}
+              <strong className="text-on-surface">
+                Amber Iftikhar
+              </strong>
+              , a Computer Science graduate and aspiring{" "}
+              <strong className="text-on-surface">
+                Full-Stack Developer
+              </strong>
+              , passionate about building modern, responsive, and scalable
+              web applications.
+            </p>
+
+            <p>
+              I have hands-on experience with{" "}
+              <strong className="text-on-surface">
+                React.js, Node.js, Express.js, MongoDB, and REST APIs
+              </strong>
+              . I've worked on projects such as{" "}
+              <strong className="text-on-surface">
+                Mentolytics
+              </strong>
+              ,{" "}
+              <strong className="text-on-surface">
+                MultiVendor E-Shop
+              </strong>
+              , and{" "}
+              <strong className="text-on-surface">
+                Prescripto
+              </strong>
+              , gaining experience in frontend development, backend APIs,
+              database integration, authentication, and deployment.
+            </p>
+
+            <p>
+              I enjoy solving programming problems and continuously improving
+              my skills in{" "}
+              <strong className="text-on-surface">
+                Data Structures & Algorithms
+              </strong>
+              . I'm eager to contribute to real-world software projects and
+              grow as a professional software engineer.
+            </p>
+
           </div>
         </div>
 
