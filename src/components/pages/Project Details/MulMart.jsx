@@ -1,21 +1,20 @@
 import React from "react";
 import { PORTFOLIO_URL } from "../../../contants/links";
 import Footer from "../../Footer";
-import Navbar from "../../Navbar";
+
 import martsys from "../../../Assets/martsys.png";
 import martdb from "../../../Assets/martdb.png";
 
 const MartCaseStudy = () => {
   return (
     <div className="min-h-screen bg-background text-on-surface dark:text-slate-100">
-      <Navbar />
-      <div className="mx-auto max-w-6xl px-4 py-8 pt-32 md:px-8 lg:px-12">
-        <a
-          href="/#projects"
-          className="mb-8 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
-        >
-          ← Go Back
-        </a>
+   <div className="mx-auto max-w-6xl px-4 py-8 pt-8 md:px-8 lg:px-12">
+  <a
+    href="/#projects"
+    className="mb-8 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+  >
+    ← Go Back
+  </a>
 
         <header className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
          
@@ -52,21 +51,8 @@ const MartCaseStudy = () => {
               <li><strong className="text-on-surface">Deployment:</strong> Vercel</li>
             </ul>
           </div>
-
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
-            <h3 className="mb-4 text-xl font-semibold text-on-surface">Project Impact</h3>
-            <ul className="space-y-3 text-on-surface-variant">
-              <li>Multi-vendor onboarding and dashboard flows</li>
-              <li>Search, filtering, and product discovery</li>
-              <li>Cart, wishlist, and seamless checkout experience</li>
-              <li>Persistent shopping sessions and responsive layouts</li>
-              <li>Optimized performance with lightweight front-end architecture</li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="mb-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+           
+           <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">Key Features</h3>
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Multi-vendor registration and vendor dashboard</li>
@@ -75,8 +61,11 @@ const MartCaseStudy = () => {
               <li>• Customer and vendor authentication flows</li>
               <li>• Responsive interface for desktop and mobile</li>
             </ul>
-          </div>
+            </div>
+          
+        </section>
 
+        <section className="mb-10 grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">Challenges & Solutions</h3>
             <ul className="space-y-3 text-on-surface-variant">
@@ -84,6 +73,15 @@ const MartCaseStudy = () => {
               <li>• Dynamic routing for product and vendor-specific views</li>
               <li>• Persisting user sessions and shopping cart using LocalStorage</li>
               <li>• Improving load performance through route structure and optimization</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+            <h3 className="mb-4 text-xl font-semibold text-on-surface">Future Roadmap</h3>
+            <ul className="space-y-3 text-on-surface-variant">
+              <li>• Add real-time order tracking and notifications</li>
+              <li>• Introduce advanced product recommendation</li>
+              <li>• Improve vendor analytics and sales reporting</li>
+              <li>• Ratings, reviews, and recommendation engine</li>
             </ul>
           </div>
         </section>
@@ -120,10 +118,12 @@ const MartCaseStudy = () => {
   />
               </p>
             </div>
-          </div>
-        
-         
+          </div>    
         </section>
+
+      
+
+    
 
         <section className="rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-5 text-2xl font-semibold text-on-surface">Project Links</h2>

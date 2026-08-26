@@ -3,7 +3,7 @@ import React from "react";
 const socials = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/ambernaz1000@gmail.com",
+    href: "https://www.instagram.com/ambernaz1000?igsh=MXNrM2p2d3Bwd2czZA==",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -108,7 +108,7 @@ const socials = [
         aria-hidden="true"
         className="h-5 w-5"
       >
-        <path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.8 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.7-2.3 4.5-4.5 4.8.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z" />
+        <path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.5 1 1 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.8 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.7-2.3 4.5-4.5 4.8.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z" />
       </svg>
     ),
   },
@@ -116,8 +116,10 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="my-section py-16 text-center">
+    <section id="contact" className="pt-8 pb-16 text-center">
       <div className="flex flex-col items-center gap-8">
+
+        {/* Contact Heading */}
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary/80">
             Get in Touch
@@ -128,6 +130,7 @@ export default function Contact() {
           </h2>
         </div>
 
+        {/* Social Links */}
         <div className="grid w-full items-start justify-center gap-4 sm:grid-cols-2 md:grid-cols-5">
           {socials.map((social) => (
             <a
@@ -139,7 +142,9 @@ export default function Contact() {
               className="group relative flex flex-col items-center gap-4 rounded-xl border border-white/10 bg-surface-container/70 p-6 text-center transition-all duration-200 hover:border-primary/40 hover:bg-surface-container-high hover:shadow-lg hover:shadow-primary/20"
             >
               <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 to-primary/5 text-primary transition-all duration-200 group-hover:scale-110 group-hover:from-primary/20 group-hover:to-primary/10">
-                <div className="h-8 w-8">{social.icon}</div>
+                <div className="h-8 w-8">
+                  {social.icon}
+                </div>
               </div>
 
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-on-surface">
@@ -148,6 +153,7 @@ export default function Contact() {
             </a>
           ))}
         </div>
+
       </div>
     </section>
   );

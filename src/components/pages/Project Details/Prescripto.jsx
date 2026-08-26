@@ -1,22 +1,19 @@
 import React from "react";
-import { PORTFOLIO_PRESCRIPTO, PORTFOLIO_URL } from "../../../contants/links";
+import { PORTFOLIO_PRESCRIPTO} from "../../../contants/links";
 import Footer from "../../Footer";
-import Navbar from "../../Navbar";
 import prescriptodb from "../../../Assets/prescriptodb.png";
 import prescriptosys from "../../../Assets/prescriptosys.png";
 
 const PrescriptoCaseStudy = () => {
   return (
     <div className="min-h-screen bg-background text-on-surface dark:text-slate-100">
-      <Navbar />
-      <div className="mx-auto max-w-6xl px-4 py-8 pt-32 md:px-8 lg:px-12">
-        <a
-          href="/#projects"
-          className="mb-8 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
-        >
-          ← Go Back
-        </a>
-
+   <div className="mx-auto max-w-6xl px-4 py-8 pt-8 md:px-8 lg:px-12">
+  <a
+    href="/#projects"
+    className="mb-8 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+  >
+    ← Go Back
+  </a>
         <header className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
          
           <h1 className="text-3xl font-bold text-on-surface md:text-5xl">Prescripto</h1>

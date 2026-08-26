@@ -1,36 +1,46 @@
 import React from "react";
 import Footer from "../../Footer";
-import Navbar from "../../Navbar";
+
 import mentodb from "../../../Assets/mentodb.png";
 import mentosys from "../../../Assets/mentosys.png";
 
 const MentolyticsCaseStudy = () => {
   return (
     <div className="min-h-screen bg-background text-on-surface dark:text-slate-100">
-      <Navbar />
-      <div className="mx-auto max-w-6xl px-4 py-8 pt-32 md:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl px-4 py-8 pt-8 md:px-8 lg:px-12">
+
+        {/* Go Back */}
         <a
           href="/#projects"
-          className="mb-8 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+          className="mb-6 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
         >
           ← Go Back
         </a>
 
-        <header className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-         
-          <h1 className="text-3xl font-bold text-on-surface md:text-5xl">Mentolytics</h1>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-on-surface-variant md:text-lg">
-          <strong>Mentolytics</strong> is an innovative cross-platform mobile application that bridges emotional intelligence 
-          with academic growth. It's an AI-powered ecosystem designed for students, mentors, and educational institutions 
-          to collaboratively support mental wellbeing and academic performance. By combining real-time mentorship, mood tracking, 
-          and intelligent AI insights, Mentolytics creates a holistic environment where emotional health and academic success 
-          go hand-in-hand.
-        </p>
+        {/* Header */}
+        <header className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+          <h1 className="text-3xl font-bold text-on-surface md:text-5xl">
+            Mentolytics
+          </h1>
 
+          <p className="mt-4 max-w-3xl text-base leading-7 text-on-surface-variant md:text-lg">
+            <strong>Mentolytics</strong> is an innovative cross-platform
+            mobile application that bridges emotional intelligence with
+            academic growth. It's an AI-powered ecosystem designed for
+            students, mentors, and educational institutions to collaboratively
+            support mental wellbeing and academic performance. By combining
+            real-time mentorship, mood tracking, and intelligent AI insights,
+            Mentolytics creates a holistic environment where emotional health
+            and academic success go hand-in-hand.
+          </p>
         </header>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-          <h2 className="mb-4 text-2xl font-semibold text-on-surface">Demo Walkthrough</h2>
+        {/* Demo Walkthrough */}
+        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+          <h2 className="mb-4 text-2xl font-semibold text-on-surface">
+            Demo Walkthrough
+          </h2>
+
           <div className="overflow-hidden rounded-xl border border-white/10">
             <iframe
               width="100%"
@@ -45,9 +55,15 @@ const MentolyticsCaseStudy = () => {
           </div>
         </section>
 
-        <section className="mb-10 grid gap-6 md:grid-cols-2">
+        {/* Frontend + Backend */}
+        <section className="mb-6 grid gap-6 md:grid-cols-2">
+
+          {/* Frontend */}
           <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
-            <h3 className="mb-4 text-xl font-semibold text-on-surface">Frontend (Mobile & Web)</h3>
+            <h3 className="mb-4 text-xl font-semibold text-on-surface">
+              Frontend (Mobile & Web)
+            </h3>
+
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Expo (React Native + Web)</li>
               <li>• Expo Router (File-based routing)</li>
@@ -58,8 +74,12 @@ const MentolyticsCaseStudy = () => {
             </ul>
           </div>
 
+          {/* Backend */}
           <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
-            <h3 className="mb-4 text-xl font-semibold text-on-surface">Backend</h3>
+            <h3 className="mb-4 text-xl font-semibold text-on-surface">
+              Backend
+            </h3>
+
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Node.js + Express (ESM)</li>
               <li>• MongoDB & Mongoose</li>
@@ -72,20 +92,15 @@ const MentolyticsCaseStudy = () => {
           </div>
         </section>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6">
-          <h3 className="mb-4 text-xl font-semibold text-on-surface">Project Impact</h3>
-          <ul className="space-y-3 text-on-surface-variant">
-            <li>Real-time mentorship connections between students and mentors</li>
-            <li>AI-powered mood tracking and emotional intelligence analysis</li>
-            <li>Personalized academic recommendations based on emotional insights</li>
-            <li>Institutional dashboards for educators and administrators</li>
-            <li>Cross-platform accessibility with seamless synchronization</li>
-          </ul>
-        </section>
+        {/* Key Features + Challenges */}
+        <section className="mb-6 grid gap-6 md:grid-cols-2">
 
-        <section className="mb-10 grid gap-6 md:grid-cols-2">
+          {/* Key Features */}
           <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
-            <h3 className="mb-4 text-xl font-semibold text-on-surface">Key Features</h3>
+            <h3 className="mb-4 text-xl font-semibold text-on-surface">
+              Key Features
+            </h3>
+
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Real-time chat between students and mentors</li>
               <li>• AI-powered mood tracking and emotional insights</li>
@@ -96,66 +111,340 @@ const MentolyticsCaseStudy = () => {
             </ul>
           </div>
 
+          {/* Challenges */}
           <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
-            <h3 className="mb-4 text-xl font-semibold text-on-surface">Challenges & Solutions</h3>
+            <h3 className="mb-4 text-xl font-semibold text-on-surface">
+              Challenges & Solutions
+            </h3>
+
             <ul className="space-y-3 text-on-surface-variant">
-              <li>• Real-time sync across platforms using Socket.io and React Context</li>
-              <li>• Emotion analysis accuracy with Google Gemini AI fine-tuning</li>
-              <li>• Cross-platform code sharing with Expo and monorepo structure</li>
-              <li>• Scalable database design with MongoDB indexing</li>
-              <li>• Privacy and security for sensitive emotional data with encryption</li>
+              <li>
+                • Real-time sync across platforms using Socket.io and React
+                Context
+              </li>
+
+              <li>
+                • Emotion analysis accuracy with Google Gemini AI fine-tuning
+              </li>
+
+              <li>
+                • Cross-platform code sharing with Expo and monorepo structure
+              </li>
+
+              <li>
+                • Scalable database design with MongoDB indexing
+              </li>
+
+              <li>
+                • Privacy and security for sensitive emotional data with
+                encryption
+              </li>
             </ul>
           </div>
         </section>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-          <h2 className="mb-4 text-2xl font-semibold text-on-surface">System Architecture</h2>
-          <p className="mb-6 text-on-surface-variant">
-            The system follows a cross-platform architecture with React Native frontend using Expo, real-time WebSocket communication via Socket.io, and a Node.js backend powered by MongoDB and Google Gemini AI for intelligent mentoring and mood analysis.
+        {/* Core Functionalities */}
+        <section className="mb-6">
+
+          <div className="mb-5">
+            <h2 className="text-2xl font-bold text-on-surface md:text-3xl">
+              Core Functionalities
+            </h2>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+
+            {/* Student Features */}
+            <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-6 transition-all duration-300 hover:border-primary/40 hover:bg-surface-container-high">
+              <h3 className="mb-5 text-xl font-semibold text-on-surface">
+                Student Features
+              </h3>
+
+              <ul className="space-y-3">
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Daily mood logging with emotional history
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  AI-generated emotional insights & recommendations
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Study activity and productivity tracking
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Real-time messaging with assigned mentor
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Task management and deadline tracking
+                </li>
+              </ul>
+            </div>
+
+            {/* Mentor Features */}
+            <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-6 transition-all duration-300 hover:border-primary/40 hover:bg-surface-container-high">
+              <h3 className="mb-5 text-xl font-semibold text-on-surface">
+                Mentor Features
+              </h3>
+
+              <ul className="space-y-3">
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Manage multiple student relationships
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Assign and track student tasks
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Monitor student emotional trends
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Real-time 1-on-1 messaging
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Progress evaluation & feedback loops
+                </li>
+              </ul>
+            </div>
+
+            {/* Institution Features */}
+            <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-6 transition-all duration-300 hover:border-primary/40 hover:bg-surface-container-high md:col-span-2 xl:col-span-1">
+              <h3 className="mb-5 text-xl font-semibold text-on-surface">
+                Institution Features
+              </h3>
+
+              <ul className="space-y-3">
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Department-wise analytics
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  High-level wellbeing trends
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Risk indicators & alerts
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Approval workflows for new users
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Bulk management of mentors & students
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+        {/* System Architecture */}
+        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+
+          <h2 className="mb-4 text-2xl font-semibold text-on-surface">
+            System Architecture
+          </h2>
+
+          <p className="mb-5 text-on-surface-variant">
+            The system follows a cross-platform architecture with React Native
+            frontend using Expo, real-time WebSocket communication via
+            Socket.io, and a Node.js backend powered by MongoDB and Google
+            Gemini AI for intelligent mentoring and mood analysis.
           </p>
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30 flex items-center justify-center p-4">
+
+          <div className="flex w-full justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
             <img
               src={mentosys}
-              alt="System Architecture Diagram"
-              className="max-w-full h-auto"
+              alt="Mentolytics System Architecture Diagram"
+              className="h-auto w-full max-w-5xl object-contain"
             />
           </div>
+
         </section>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-          <h2 className="mb-4 text-2xl font-semibold text-on-surface">Database Diagram</h2>
-          <p className="mb-6 text-on-surface-variant">
-            The database architecture includes collections for Users (students, mentors, admins), Sessions, Messages, Mood Entries, and AI Insights. Real-time synchronization is maintained through MongoDB and WebSocket connections for collaborative mentoring experiences.
+        {/* Database Diagram */}
+        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+
+          <h2 className="mb-4 text-2xl font-semibold text-on-surface">
+            Database Diagram
+          </h2>
+
+          <p className="mb-5 text-on-surface-variant">
+            The database architecture includes collections for Users
+            (students, mentors, admins), Sessions, Messages, Mood Entries, and
+            AI Insights. Real-time synchronization is maintained through
+            MongoDB and WebSocket connections for collaborative mentoring
+            experiences.
           </p>
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30 flex items-center justify-center p-4">
+
+          <div className="flex w-full justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
             <img
               src={mentodb}
-              alt="Database Diagram"
-              className="max-w-full h-auto"
+              alt="Mentolytics Database Diagram"
+              className="h-auto w-full max-w-5xl object-contain"
             />
+          </div>
+
+        </section>
+
+        {/* How It Works */}
+        <section className="mt-8 mb-6">
+
+          <div className="mb-5">
+            <h2 className="text-2xl font-bold text-on-surface md:text-3xl">
+              How It Works
+            </h2>
+
+            <p className="mt-2 text-sm leading-6 text-on-surface-variant">
+              A simple workflow showing how students, mentors, institutions,
+              and AI work together within Mentolytics.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-5 sm:p-6">
+
+            <ol className="space-y-5">
+              {[
+                [
+                  "Registration",
+                  "Users sign up with their role, while institutions approve new student and mentor accounts.",
+                ],
+                [
+                  "Matching",
+                  "AI-powered suggestions help match students with suitable mentors based on their needs and profiles.",
+                ],
+                [
+                  "Daily Engagement",
+                  "Students log their daily moods and track study activities in real-time.",
+                ],
+                [
+                  "Mentorship",
+                  "Mentors assign tasks, provide feedback, and monitor student progress through live charts and activity data.",
+                ],
+                [
+                  "AI Analysis",
+                  "The system analyzes emotional trends to identify students who may need additional support and provides relevant recommendations.",
+                ],
+                [
+                  "Institution Insights",
+                  "Institutions access dashboards containing department-level wellbeing metrics and overall student insights.",
+                ],
+              ].map(([title, description], index) => (
+                <li key={title} className="flex gap-4">
+
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                    {index + 1}
+                  </span>
+
+                  <div>
+                    <h3 className="font-semibold text-on-surface">
+                      {title}
+                    </h3>
+
+                    <p className="mt-1 text-sm leading-6 text-on-surface-variant">
+                      {description}
+                    </p>
+                  </div>
+
+                </li>
+              ))}
+            </ol>
+
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-          <h2 className="mb-5 text-2xl font-semibold text-on-surface">Project Links</h2>
+        {/* Future Roadmap */}
+        <section className="mt-8 mb-6">
+
+          <div className="mb-5">
+            <h2 className="text-2xl font-bold text-on-surface md:text-3xl">
+              Future Roadmap
+            </h2>
+
+            <p className="mt-2 text-sm leading-6 text-on-surface-variant">
+              Planned improvements and future capabilities for expanding the
+              Mentolytics platform.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-5 sm:p-6">
+
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {[
+                "Interactive data visualization dashboards for institutions",
+                "Professional therapist portal integration for clinical support",
+                "Predictive mental health scoring models using ML",
+                "Integrated payment gateway for premium institutional features",
+                "Voice-enabled AI companion for accessibility",
+                "Wearable integration for biometric health tracking",
+                "Multi-language support for global reach",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-sm leading-6 text-on-surface-variant"
+                >
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+          </div>
+        </section>
+
+        {/* Project Links */}
+        <section className="mt-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+
+          <h2 className="mb-5 text-2xl font-semibold text-on-surface">
+            Project Links
+          </h2>
+
           <div className="flex flex-wrap gap-4">
+
+            {/* Google Drive */}
             <a
+              href="https://drive.google.com/file/d/1jVwj48jMQAWXzGkU5zR241xnayqdbHe4/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary transition hover:opacity-90"
             >
-              Live Site
+              Live Demo
             </a>
+
+            {/* GitHub Repository */}
             <a
               href="https://github.com/dev-amber/Mentolytics"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface\"
+              className="inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
             >
               GitHub Repository
             </a>
+
           </div>
         </section>
+
       </div>
 
       <Footer />
