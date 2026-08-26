@@ -143,6 +143,102 @@ const MentolyticsCaseStudy = () => {
           </div>
         </section>
 
+        {/* My Contributions */}
+        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+          <h2 className="mb-4 text-2xl font-semibold text-on-surface">
+            My Contributions
+          </h2>
+
+          <p className="mb-5 leading-7 text-on-surface-variant">
+            I contributed primarily to the frontend development of Mentolytics
+            and also worked on selected backend functionalities, helping build
+            a responsive, real-time, and user-friendly platform.
+          </p>
+
+          <div className="grid gap-6 md:grid-cols-2">
+
+            {/* Frontend Contributions */}
+            <div className="rounded-xl border border-outline-variant/30 bg-surface-container-high/50 p-5">
+              <h3 className="mb-4 text-xl font-semibold text-on-surface">
+                Frontend Development
+              </h3>
+
+              <ul className="space-y-3">
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Developed responsive mobile and web interfaces using React
+                  Native and Expo.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Built reusable UI components using NativeWind and Tailwind
+                  CSS.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Implemented navigation and screen flows using Expo Router.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Integrated frontend components with backend APIs.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Worked with real-time features using Socket.io-client.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Focused on creating a consistent and user-friendly
+                  experience across mobile and web platforms.
+                </li>
+              </ul>
+            </div>
+
+            {/* Backend Contributions */}
+            <div className="rounded-xl border border-outline-variant/30 bg-surface-container-high/50 p-5">
+              <h3 className="mb-4 text-xl font-semibold text-on-surface">
+                Backend Contributions
+              </h3>
+
+              <ul className="space-y-3">
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Contributed to backend development using Node.js and
+                  Express.js.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Worked with MongoDB and Mongoose for data management.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Assisted with API development and frontend-backend
+                  integration.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Contributed to real-time communication functionality using
+                  Socket.io.
+                </li>
+
+                <li className="flex gap-3 text-sm leading-6 text-on-surface-variant">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  Worked with authentication and backend application logic.
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
         {/* Core Functionalities */}
         <section className="mb-6">
 
