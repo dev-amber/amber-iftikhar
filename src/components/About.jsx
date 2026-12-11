@@ -21,7 +21,7 @@ function About() {
           </h2>
 
           <p className="mt-3 text-base text-on-surface-variant sm:text-lg">
-            A little about me
+            A little about 
           </p>
         </div>
 
