@@ -2,456 +2,205 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =========================================================
-   LIGHT THEME
-   ========================================================= */
-
 :root {
-  --background: #fffbfe;
-  --surface: #fffbfe;
-  --surface-dim: #ece7f0;
-  --surface-bright: #fffbfe;
-
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #f7f2fa;
-  --surface-container: #f3eef7;
-  --surface-container-high: #ede8f1;
-  --surface-container-highest: #e8e3ec;
-
-  --on-surface: #1c1b1f;
-  --on-surface-variant: #49454e;
-
-  --inverse-surface: #313033;
-  --inverse-on-surface: #f4eff4;
-
-  --primary: #6750a4;
-  --on-primary: #ffffff;
-  --primary-container: #eaddff;
-  --on-primary-container: #21005e;
-
-  --primary-fixed: #eaddff;
-  --primary-fixed-dim: #d0bcff;
-  --on-primary-fixed: #21005e;
-  --on-primary-fixed-variant: #4f378a;
-
-  --secondary: #625b71;
-  --on-secondary: #ffffff;
-  --secondary-container: #e8def8;
-  --on-secondary-container: #1e192b;
-
-  --secondary-fixed: #e8def8;
-  --secondary-fixed-dim: #ccc7db;
-  --on-secondary-fixed: #1e192b;
-  --on-secondary-fixed-variant: #4a4457;
-
-  --tertiary: #7d5260;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #ffd8e4;
-  --on-tertiary-container: #370b1e;
-
-  --tertiary-fixed: #ffd8e4;
-  --tertiary-fixed-dim: #ffb3c6;
-  --on-tertiary-fixed: #370b1e;
-  --on-tertiary-fixed-variant: #633f50;
-
-  --error: #f2b8b5;
-  --on-error: #8b0000;
-  --error-container: #f9dedc;
-  --on-error-container: #410e0b;
-
-  --outline: #79747e;
-  --outline-variant: #cac4d0;
-
-  --surface-tint: #6750a4;
-  --inverse-primary: #d0bcff;
-
-  --on-background: #1c1b1f;
-
-  /* Custom component colors */
-  --glass-bg-start: rgba(255, 255, 255, 0.72);
-  --glass-bg-end: rgba(243, 238, 247, 0.72);
-  --glass-border: rgba(121, 116, 126, 0.25);
-
-  --gradient-start: #6750a4;
-  --gradient-end: #0284c7;
-
-  --laptop-frame-start: rgba(45, 45, 55, 0.95);
-  --laptop-frame-end: rgba(20, 20, 28, 0.98);
-  --laptop-screen-start: rgba(35, 35, 45, 0.98);
-  --laptop-screen-end: rgba(15, 15, 22, 0.98);
-  --laptop-base-start: rgba(45, 45, 55, 0.85);
-  --laptop-base-end: rgba(20, 20, 28, 0.9);
-
-  --shimmer-light: rgba(103, 80, 164, 0.06);
-  --shimmer-medium: rgba(103, 80, 164, 0.16);
+  color-scheme: light;
+  --background: #f4f1ea;
+  --surface: #f4f1ea;
+  --surface-dim: #dad5c9;
+  --surface-bright: #f4f1ea;
+  --surface-container-lowest: #f4f1ea;
+  --surface-container-low: color-mix(in srgb, #f4f1ea 80%, #dad5c9);
+  --surface-container: color-mix(in srgb, #f4f1ea 60%, #dad5c9);
+  --surface-container-high: color-mix(in srgb, #f4f1ea 35%, #dad5c9);
+  --surface-container-highest: #dad5c9;
+  --surface-variant: #dad5c9;
+  --on-background: #161616;
+  --on-surface: #161616;
+  --on-surface-variant: #6b675e;
+  --primary: #1f4d3a;
+  --on-primary: #f4f1ea;
+  --primary-container: #dad5c9;
+  --on-primary-container: #1f4d3a;
+  --primary-fixed: #dad5c9;
+  --primary-fixed-dim: #6b675e;
+  --on-primary-fixed: #161616;
+  --on-primary-fixed-variant: #1f4d3a;
+  --secondary: #1f4d3a;
+  --on-secondary: #f4f1ea;
+  --secondary-container: #dad5c9;
+  --on-secondary-container: #1f4d3a;
+  --secondary-fixed: #dad5c9;
+  --secondary-fixed-dim: #6b675e;
+  --on-secondary-fixed: #161616;
+  --on-secondary-fixed-variant: #1f4d3a;
+  --tertiary: #6b675e;
+  --on-tertiary: #f4f1ea;
+  --tertiary-container: #dad5c9;
+  --on-tertiary-container: #161616;
+  --tertiary-fixed: #dad5c9;
+  --tertiary-fixed-dim: #6b675e;
+  --on-tertiary-fixed: #161616;
+  --on-tertiary-fixed-variant: #6b675e;
+  --error: #1f4d3a;
+  --on-error: #f4f1ea;
+  --error-container: #dad5c9;
+  --on-error-container: #161616;
+  --outline: #6b675e;
+  --outline-variant: #dad5c9;
+  --inverse-surface: #161616;
+  --inverse-on-surface: #f4f1ea;
+  --inverse-primary: #1f4d3a;
+  --surface-tint: #1f4d3a;
+  --font-display: "Instrument Serif", serif;
+  --font-body: "Inter", sans-serif;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --radius-small: 6px;
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  background-color: var(--background);
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* =========================================================
-   DARK THEME
-   ========================================================= */
-
 .dark {
-  --background: #0b1326;
-  --surface: #0b1326;
-  --surface-dim: #0b1326;
-  --surface-bright: #31394d;
-
-  --surface-container-lowest: #060e20;
-  --surface-container-low: #131b2e;
-  --surface-container: #171f33;
-  --surface-container-high: #222a3d;
-  --surface-container-highest: #2d3449;
-
-  --on-surface: #dae2fd;
-  --on-surface-variant: #c7c4d7;
-
-  --inverse-surface: #dae2fd;
-  --inverse-on-surface: #283044;
-
-  --primary: #c0c1ff;
-  --on-primary: #1000a9;
-  --primary-container: #8083ff;
-  --on-primary-container: #0d0096;
-
-  --primary-fixed: #e1e0ff;
-  --primary-fixed-dim: #c0c1ff;
-  --on-primary-fixed: #07006c;
-  --on-primary-fixed-variant: #2f2ebe;
-
-  --secondary: #7bd0ff;
-  --on-secondary: #00354a;
-  --secondary-container: #00a6e0;
-  --on-secondary-container: #00374d;
-
-  --secondary-fixed: #c4e7ff;
-  --secondary-fixed-dim: #7bd0ff;
-  --on-secondary-fixed: #001e2c;
-  --on-secondary-fixed-variant: #004c69;
-
-  --tertiary: #ffb783;
-  --on-tertiary: #4f2500;
-  --tertiary-container: #d97721;
-  --on-tertiary-container: #452000;
-
-  --tertiary-fixed: #ffdcc5;
-  --tertiary-fixed-dim: #ffb783;
-  --on-tertiary-fixed: #301400;
-  --on-tertiary-fixed-variant: #703700;
-
+  color-scheme: dark;
+  --background: #121713;
+  --surface: #181f1a;
+  --surface-dim: #101511;
+  --surface-bright: #29332c;
+  --surface-container-lowest: #101511;
+  --surface-container-low: #1b241e;
+  --surface-container: #202a23;
+  --surface-container-high: #29332c;
+  --surface-container-highest: #313c34;
+  --surface-variant: #343e36;
+  --on-background: #e6eee7;
+  --on-surface: #e6eee7;
+  --on-surface-variant: #b3c0b5;
+  --primary: #91c6a4;
+  --on-primary: #133321;
+  --primary-container: #214b32;
+  --on-primary-container: #cfebd5;
+  --primary-fixed: #cfebd5;
+  --primary-fixed-dim: #91c6a4;
+  --on-primary-fixed: #092012;
+  --on-primary-fixed-variant: #214b32;
+  --secondary: #a8cdb2;
+  --on-secondary: #183522;
+  --secondary-container: #304b37;
+  --on-secondary-container: #d3ead7;
+  --secondary-fixed: #d3ead7;
+  --secondary-fixed-dim: #a8cdb2;
+  --on-secondary-fixed: #102719;
+  --on-secondary-fixed-variant: #304b37;
+  --tertiary: #c1c8a0;
+  --on-tertiary: #2b331a;
+  --tertiary-container: #414a2d;
+  --on-tertiary-container: #dce3ba;
+  --tertiary-fixed: #dce3ba;
+  --tertiary-fixed-dim: #c1c8a0;
+  --on-tertiary-fixed: #171e0b;
+  --on-tertiary-fixed-variant: #414a2d;
   --error: #ffb4ab;
   --on-error: #690005;
   --error-container: #93000a;
   --on-error-container: #ffdad6;
-
-  --outline: #908fa0;
-  --outline-variant: #464554;
-
-  --surface-tint: #c0c1ff;
-  --inverse-primary: #494bd6;
-
-  --on-background: #dae2fd;
-
-  /* Custom component colors */
-  --glass-bg-start: rgba(34, 42, 61, 0.4);
-  --glass-bg-end: rgba(23, 31, 51, 0.4);
-  --glass-border: rgba(70, 69, 84, 0.3);
-
-  --gradient-start: #c0c1ff;
-  --gradient-end: #7bd0ff;
-
-  --laptop-frame-start: rgba(10, 14, 22, 0.8);
-  --laptop-frame-end: rgba(6, 8, 12, 0.9);
-  --laptop-screen-start: rgba(4, 6, 12, 0.95);
-  --laptop-screen-end: rgba(2, 4, 8, 0.9);
-  --laptop-base-start: rgba(3, 6, 10, 0.6);
-  --laptop-base-end: rgba(0, 0, 0, 0.6);
-
-  --shimmer-light: rgba(192, 193, 255, 0.06);
-  --shimmer-medium: rgba(192, 193, 255, 0.18);
+  --outline: #87938a;
+  --outline-variant: #414b43;
+  --inverse-surface: #e6eee7;
+  --inverse-on-surface: #2d342e;
+  --inverse-primary: #376747;
+  --surface-tint: #91c6a4;
 }
-
-/* =========================================================
-   BASE
-   ========================================================= */
 
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
+  margin: 0;
 }
 
 html {
-  background-color: var(--background);
-  transition: background-color 0.3s ease;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  @apply bg-background text-on-surface font-body antialiased;
-
-  background-color: var(--background);
+  min-width: 320px;
+  background: var(--background);
   color: var(--on-surface);
-
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+  font-family: var(--font-body);
 }
 
-/* Smooth theme transition */
-* {
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+code,
+kbd,
+pre,
+samp,
+.font-mono {
+  font-family: var(--font-body);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   border-color: var(--outline-variant);
 }
 
+a {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 ::selection {
-  background-color: var(--primary);
+  background: var(--primary);
   color: var(--on-primary);
 }
 
-/* =========================================================
-   COMPONENTS
-   ========================================================= */
-
-@layer components {
-  /* Glass panel */
-
-  .glass-panel {
-    background: linear-gradient(
-      145deg,
-      var(--glass-bg-start) 0%,
-      var(--glass-bg-end) 100%
-    );
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    border: 1px solid var(--glass-border);
-
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  /* Gradient text */
-
-  .text-gradient {
-    background: linear-gradient(
-      to right,
-      var(--gradient-start),
-      var(--gradient-end)
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* =======================================================
-     TYPING ANIMATION
-     ======================================================= */
-
-  @keyframes typing {
-    from {
-      width: 0;
-    }
-
-    to {
-      width: 14ch;
-    }
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  .typing {
-    display: inline-block;
-    white-space: nowrap;
-    overflow: hidden;
-    border-right: 0;
-    width: 14ch;
-
-    animation: typing 2s steps(14, end) 0.2s forwards;
-  }
-
-  .cursor {
-    display: inline-block;
-    margin-left: 4px;
-
-    animation: blink 1s step-end infinite;
-
-    color: var(--primary);
-  }
-
-  /* =======================================================
-     FLOAT ANIMATION
-     ======================================================= */
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  .animate-float {
-    animation: float 5s ease-in-out infinite;
-  }
-
-  /* =======================================================
-     SHIMMER
-     ======================================================= */
-
-  @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-
-    100% {
-      background-position: 200% 0;
-    }
-  }
-
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      var(--shimmer-light) 0%,
-      var(--shimmer-medium) 50%,
-      var(--shimmer-light) 100%
-    );
-
-    background-size: 200% 100%;
-
-    animation: shimmer 2.2s linear infinite;
-  }
-
-  .shimmer.delay-1 {
-    animation-delay: 0.2s;
-  }
-
-  .shimmer.delay-2 {
-    animation-delay: 0.45s;
-  }
-
-  .shimmer.delay-3 {
-    animation-delay: 0.7s;
-  }
-
-  /* =======================================================
-     CURSOR BLINK
-     ======================================================= */
-
-  @keyframes cursorBlink {
-    0%,
-    49% {
-      opacity: 1;
-    }
-
-    50%,
-    100% {
-      opacity: 0;
-    }
-  }
-
-  .cursor-blink {
-    display: inline-block;
-    animation: cursorBlink 1s steps(2, start) infinite;
-    background: transparent;
-  }
-
-  /* =======================================================
-     LAPTOP FRAME
-     ======================================================= */
-
-  .laptop-frame {
-    width: 320px;
-
-    border-radius: 14px;
-
-    background: linear-gradient(
-      180deg,
-      var(--laptop-frame-start),
-      var(--laptop-frame-end)
-    );
-
-    box-shadow:
-      0 18px 50px rgba(2, 6, 23, 0.35);
-
-    transform-origin: center;
-
-    padding: 12px;
-
-    transition:
-      background 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  /* =======================================================
-     LAPTOP SCREEN
-     ======================================================= */
-
-  .laptop-screen {
-    height: 180px;
-
-    border-radius: 10px;
-
-    overflow: hidden;
-
-    border: 1px solid rgba(255, 255, 255, 0.08);
-
-    background: linear-gradient(
-      180deg,
-      var(--laptop-screen-start),
-      var(--laptop-screen-end)
-    );
-
-    transition: background 0.3s ease;
-  }
-
-  /* =======================================================
-     LAPTOP BASE
-     ======================================================= */
-
-  .laptop-base {
-    margin-top: 10px;
-
-    height: 46px;
-
-    border-radius: 10px;
-
-    background: linear-gradient(
-      180deg,
-      var(--laptop-base-start),
-      var(--laptop-base-end)
-    );
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    transition: background 0.3s ease;
-  }
-
-  .keyboard {
-    width: 90%;
-  }
-
-  /* =======================================================
-     REDUCED MOTION
-     ======================================================= */
-
-  @media (prefers-reduced-motion: reduce) {
-    .typing,
-    .cursor,
-    .animate-float,
-    .shimmer,
-    .cursor-blink {
-      animation: none !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

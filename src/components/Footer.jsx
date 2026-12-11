@@ -1,57 +1,57 @@
 import React from "react";
-import { useTheme } from "../context/ThemeContext";
+import { ArrowUp } from "lucide-react";
+import { portfolio } from "../data/portfolio";
 
-export default function Footer() {
-  const { theme, toggleTheme } = useTheme();
+const footerLinks = [
+  { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
 
+function Footer() {
   return (
-    <footer className="relative border-t border-outline/20 bg-surface-container-lowest px-4 py-6">
-      
-      {/* Theme Toggle - Left */}
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${
-          theme === "dark" ? "light" : "dark"
-        } mode`}
-        className="absolute left-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-outline-variant/30 bg-surface-container text-on-surface transition-all duration-200 hover:border-primary/40 hover:text-primary active:scale-95 sm:left-6"
-      >
-        {theme === "dark" ? (
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 3v1m6.364 1.636l-.707.707M21 12h-1m1.364 6.364l-.707-.707M12 21v-1m-6.364-1.636l.707-.707M3 12h1M4.636 4.636l.707.707"
-            />
-          </svg>
-        ) : (
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            />
-          </svg>
-        )}
-      </button>
+    <footer className="border-t border-outline-variant px-5 py-6 sm:px-8 lg:px-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-4 text-center lg:grid-cols-[1fr_auto_1fr]">
+        {/* Left: all links */}
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap justify-center gap-x-5 gap-y-2 lg:justify-start"
+        >
+          {footerLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="text-xs text-on-surface-variant transition-colors hover:text-primary"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-      {/* Copyright - Always Centered */}
-      <p className="w-full text-center text-xs leading-5 text-on-surface-variant sm:text-sm">
-        © 2026 Amber Iftikhar. All rights reserved.
-      </p>
+        {/* Center: rights reserved */}
+        <p className="text-xs text-on-surface-variant">
+          © {new Date().getFullYear()}{" "}
+          <a
+            href="#home"
+            className="font-semibold text-on-surface transition-colors hover:text-primary"
+          >
+            {portfolio.name}
+          </a>
+          . All rights reserved.
+        </p>
 
+        {/* Right: back to top */}
+        <a
+          href="#home"
+          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-on-surface transition-colors hover:text-primary lg:justify-self-end"
+        >
+          Back to top
+          <ArrowUp size={14} aria-hidden="true" />
+        </a>
+      </div>
     </footer>
   );
 }
+
+export default Footer;

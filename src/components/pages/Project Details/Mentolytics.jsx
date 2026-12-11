@@ -1,24 +1,28 @@
 import React from "react";
-import Footer from "../../Footer";
+import { Link } from "react-router-dom";
 
 import mentodb from "../../../Assets/mentodb.png";
 import mentosys from "../../../Assets/mentosys.png";
 
 const MentolyticsCaseStudy = () => {
   return (
-    <div className="min-h-screen bg-background text-on-surface dark:text-slate-100">
+    <div className="min-h-screen bg-background text-on-surface">
       <div className="mx-auto max-w-6xl px-4 py-8 pt-8 md:px-8 lg:px-12">
 
         {/* Go Back */}
-        <a
-          href="/#projects"
-          className="mb-6 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+        <Link
+          to="/#projects"
+          className="mb-6 inline-flex items-center rounded-md border border-outline-variant/50 bg-surface-container-low px-4 py-2 text-sm text-on-surface-variant transition hover:border-secondary hover:text-on-surface"
         >
-          ← Go Back
-        </a>
+          ← Back to projects
+        </Link>
 
         {/* Header */}
-        <header className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <header className="mb-6 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
+          <p className="mb-4 font-label-sm text-label-sm uppercase tracking-[0.18em] text-secondary">
+            Final year project / case study
+          </p>
+
           <h1 className="text-3xl font-bold text-on-surface md:text-5xl">
             Mentolytics
           </h1>
@@ -35,13 +39,45 @@ const MentolyticsCaseStudy = () => {
           </p>
         </header>
 
+        {/* Overview */}
+        <section className="mb-10 grid gap-px overflow-hidden rounded-xl border border-outline-variant/40 bg-outline-variant/30 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [
+              "Overview",
+              "A cross-platform support system for student wellbeing and academic performance.",
+            ],
+            [
+              "Problem",
+              "Students and mentors lacked one connected place for emotional and academic signals.",
+            ],
+            [
+              "Solution",
+              "Real-time mentorship, mood tracking, role-based dashboards, and AI-assisted insights.",
+            ],
+            [
+              "Deployment",
+              "React Native and Expo clients connected to Node.js, Express, MongoDB, and Gemini services.",
+            ],
+          ].map(([title, description]) => (
+            <div key={title} className="bg-surface-container p-5">
+              <p className="font-label-sm text-label-sm text-secondary">
+                {title}
+              </p>
+
+              <p className="mt-3 text-sm leading-6 text-on-surface-variant">
+                {description}
+              </p>
+            </div>
+          ))}
+        </section>
+
         {/* Demo Walkthrough */}
-        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <section className="mb-6 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">
             Demo Walkthrough
           </h2>
 
-          <div className="overflow-hidden rounded-xl border border-white/10">
+          <div className="overflow-hidden rounded-lg border border-outline-variant/40">
             <iframe
               width="100%"
               height="420"
@@ -55,11 +91,30 @@ const MentolyticsCaseStudy = () => {
           </div>
         </section>
 
+        {/* API Architecture */}
+        <section className="mb-6 rounded-2xl border border-outline-variant/30 bg-surface-container/70 p-6 md:p-8">
+          <p className="font-label-sm text-label-sm text-secondary">
+            API ARCHITECTURE
+          </p>
+
+          <h2 className="mt-2 text-2xl font-semibold text-on-surface">
+            A service layer built for live collaboration.
+          </h2>
+
+          <p className="mt-4 max-w-3xl leading-7 text-on-surface-variant">
+            The API layer uses Node.js and Express for authentication,
+            role-based access, student and mentor workflows, mood entries,
+            tasks, messages, and AI insight requests. Socket.io extends the
+            API with live chat and event updates while MongoDB persists the
+            domain data.
+          </p>
+        </section>
+
         {/* Frontend + Backend */}
         <section className="mb-6 grid gap-6 md:grid-cols-2">
 
           {/* Frontend */}
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">
               Frontend (Mobile & Web)
             </h3>
@@ -75,7 +130,7 @@ const MentolyticsCaseStudy = () => {
           </div>
 
           {/* Backend */}
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">
               Backend
             </h3>
@@ -96,7 +151,7 @@ const MentolyticsCaseStudy = () => {
         <section className="mb-6 grid gap-6 md:grid-cols-2">
 
           {/* Key Features */}
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">
               Key Features
             </h3>
@@ -112,7 +167,7 @@ const MentolyticsCaseStudy = () => {
           </div>
 
           {/* Challenges */}
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">
               Challenges & Solutions
             </h3>
@@ -144,7 +199,7 @@ const MentolyticsCaseStudy = () => {
         </section>
 
         {/* My Contributions */}
-        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <section className="mb-6 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">
             My Contributions
           </h2>
@@ -235,13 +290,11 @@ const MentolyticsCaseStudy = () => {
                 </li>
               </ul>
             </div>
-
           </div>
         </section>
 
         {/* Core Functionalities */}
         <section className="mb-6">
-
           <div className="mb-5">
             <h2 className="text-2xl font-bold text-on-surface md:text-3xl">
               Core Functionalities
@@ -351,13 +404,11 @@ const MentolyticsCaseStudy = () => {
                 </li>
               </ul>
             </div>
-
           </div>
         </section>
 
         {/* System Architecture */}
-        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-
+        <section className="mb-6 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">
             System Architecture
           </h2>
@@ -369,19 +420,17 @@ const MentolyticsCaseStudy = () => {
             Gemini AI for intelligent mentoring and mood analysis.
           </p>
 
-          <div className="flex w-full justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="flex w-full justify-center overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-low p-4 shadow-sm">
             <img
               src={mentosys}
               alt="Mentolytics System Architecture Diagram"
               className="h-auto w-full max-w-5xl object-contain"
             />
           </div>
-
         </section>
 
         {/* Database Diagram */}
-        <section className="mb-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-
+        <section className="mb-6 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">
             Database Diagram
           </h2>
@@ -394,19 +443,17 @@ const MentolyticsCaseStudy = () => {
             experiences.
           </p>
 
-          <div className="flex w-full justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="flex w-full justify-center overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-low p-4 shadow-sm">
             <img
               src={mentodb}
               alt="Mentolytics Database Diagram"
               className="h-auto w-full max-w-5xl object-contain"
             />
           </div>
-
         </section>
 
         {/* How It Works */}
         <section className="mt-8 mb-6">
-
           <div className="mb-5">
             <h2 className="text-2xl font-bold text-on-surface md:text-3xl">
               How It Works
@@ -419,7 +466,6 @@ const MentolyticsCaseStudy = () => {
           </div>
 
           <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-5 sm:p-6">
-
             <ol className="space-y-5">
               {[
                 [
@@ -448,7 +494,6 @@ const MentolyticsCaseStudy = () => {
                 ],
               ].map(([title, description], index) => (
                 <li key={title} className="flex gap-4">
-
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
                     {index + 1}
                   </span>
@@ -462,17 +507,32 @@ const MentolyticsCaseStudy = () => {
                       {description}
                     </p>
                   </div>
-
                 </li>
               ))}
             </ol>
-
           </div>
+        </section>
+
+        {/* Results */}
+        <section className="mt-8 mb-6 border-y border-outline-variant/30 py-8">
+          <p className="font-label-sm text-label-sm text-secondary">
+            RESULTS
+          </p>
+
+          <h2 className="mt-2 text-2xl font-bold text-on-surface md:text-3xl">
+            A clearer support loop for every role.
+          </h2>
+
+          <p className="mt-3 max-w-3xl leading-7 text-on-surface-variant">
+            Mentolytics brings student activity, mentor feedback, and
+            institutional insight into one connected workflow, demonstrating a
+            practical full-stack approach to a sensitive, multi-role product
+            problem.
+          </p>
         </section>
 
         {/* Future Roadmap */}
         <section className="mt-8 mb-6">
-
           <div className="mb-5">
             <h2 className="text-2xl font-bold text-on-surface md:text-3xl">
               Future Roadmap
@@ -485,7 +545,6 @@ const MentolyticsCaseStudy = () => {
           </div>
 
           <div className="rounded-2xl border border-outline-variant/30 bg-surface-container/80 p-5 sm:p-6">
-
             <ul className="grid gap-4 sm:grid-cols-2">
               {[
                 "Interactive data visualization dashboards for institutions",
@@ -505,13 +564,11 @@ const MentolyticsCaseStudy = () => {
                 </li>
               ))}
             </ul>
-
           </div>
         </section>
 
         {/* Project Links */}
-        <section className="mt-6 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
-
+        <section className="mt-6 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-5 text-2xl font-semibold text-on-surface">
             Project Links
           </h2>
@@ -523,7 +580,7 @@ const MentolyticsCaseStudy = () => {
               href="https://drive.google.com/file/d/1jVwj48jMQAWXzGkU5zR241xnayqdbHe4/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary transition hover:opacity-90"
+              className="inline-flex items-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-on-secondary transition hover:opacity-90"
             >
               Live Demo
             </a>
@@ -533,17 +590,15 @@ const MentolyticsCaseStudy = () => {
               href="https://github.com/dev-amber/Mentolytics"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+              className="inline-flex items-center rounded-md border border-outline-variant/50 bg-surface-container-low px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:border-secondary hover:text-on-surface"
             >
-              GitHub Repository
+              GitHub
             </a>
 
           </div>
         </section>
 
       </div>
-
-      <Footer />
     </div>
   );
 };

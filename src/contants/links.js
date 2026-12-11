@@ -1,8 +1,9 @@
-// src/constants/links.js
-export const PORTFOLIO_URL =
+export const MULMART_URL =
   "https://multivendor-e-shop-frontend-gray.vercel.app/";
 
-  export const PORTFOLIO_PRESCRIPTO =
+export const PRESCRIPTO_URL =
   "https://prescripto-khaki.vercel.app/";
+
+
 
 

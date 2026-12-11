@@ -1,185 +1,156 @@
-import React, { useState, useEffect } from "react";
-import { useTheme } from "../context/ThemeContext";
+import React from "react";
+import {
+  Menu,
+  Moon,
+  SunMedium,
+  X,
+} from "lucide-react";
+import { portfolio } from "../data/portfolio";
 
-const LINKS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+const navItems = [
+  { label: "Home", href: "#home", id: "home" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "About", href: "#about", id: "about" },
+  { label: "Education", href: "#education", id: "education" },
+  { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
-export default function Navbar() {
-  const [active, setActive] = useState("home");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-
-  useEffect(() => {
-    const onScroll = () => {
-      const scrollPos = window.scrollY + 120;
-
-      for (const link of LINKS) {
-        const el = document.getElementById(link.id);
-
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActive(link.id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const handleNavigation = (id) => {
-    setActive(id);
-    setMenuOpen(false);
-  };
+function ThemeToggle({ theme, onToggle }) {
+  const isDark = theme === "dark";
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-outline-variant/30 bg-surface/80 text-primary backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-max-width items-center justify-between px-4 md:px-lg">
+    <button
+      type="button"
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      onClick={onToggle}
+      className="relative flex h-9 w-16 items-center rounded-full border border-outline-variant bg-surface-container-low p-1 transition-colors hover:border-primary"
+    >
+      <span
+        className={`absolute flex h-7 w-7 items-center justify-center rounded-full bg-surface text-primary shadow-sm transition-transform duration-300 ${
+          isDark ? "translate-x-7" : "translate-x-0"
+        }`}
+      >
+        {isDark ? (
+          <Moon size={14} strokeWidth={2} aria-hidden="true" />
+        ) : (
+          <SunMedium size={14} strokeWidth={2} aria-hidden="true" />
+        )}
+      </span>
+    </button>
+  );
+}
 
-        {/* Logo */}
+function Navbar({ theme, onToggleTheme }) {
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [activeId, setActiveId] = React.useState("home");
+
+  React.useEffect(() => {
+    const sections = navItems
+      .map(({ id }) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (!("IntersectionObserver" in window) || sections.length === 0) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visibleSections[0]) {
+          setActiveId(visibleSections[0].target.id);
+        }
+      },
+      { rootMargin: "-18% 0px -68% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-outline-variant/70 bg-background/85 backdrop-blur-xl">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:px-8 lg:px-10"
+      >
         <a
           href="#home"
-          onClick={() => handleNavigation("home")}
-          className="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface transition-opacity hover:opacity-80"
+          onClick={closeMenu}
+          className="shrink-0 text-sm font-bold tracking-tight text-on-surface"
         >
-          Amber Iftikhar
+          {portfolio.name}
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-md md:flex">
-          {LINKS.map((link) => (
+        <div className="hidden items-center gap-5 xl:flex">
+          {navItems.map((item) => (
             <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={() => handleNavigation(link.id)}
-              className={`rounded-lg px-3 py-2 transition-colors duration-150 ${
-                active === link.id
-                  ? "border-b-2 border-primary pb-1 text-primary"
-                  : "text-on-surface-variant hover:text-on-surface"
+              key={item.id}
+              href={item.href}
+              aria-current={activeId === item.id ? "location" : undefined}
+              className={`border-b-2 py-2 text-xs font-medium transition-colors ${
+                activeId === item.id
+                  ? "border-primary text-primary"
+                  : "border-transparent text-on-surface-variant hover:text-primary"
               }`}
             >
-              {link.label}
+              {item.label}
             </a>
           ))}
+
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
 
-        {/* Theme + Mobile Menu */}
-        <div className="flex items-center gap-2">
-
-          {/* Theme Toggle */}
+        <div className="flex items-center gap-3 xl:hidden">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"
-            aria-label={`Switch to ${
-              theme === "dark" ? "light" : "dark"
-            } mode`}
-            onClick={toggleTheme}
-            className="flex items-center justify-center rounded-full bg-surface-container p-2 text-on-surface transition-all duration-200 hover:bg-surface-container-high hover:text-primary active:scale-95"
-          >
-            {theme === "dark" ? (
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 3v1m6.364 1.636l-.707.707M21 12h-1m1.364 6.364l-.707-.707M12 21v-1m-6.364-1.636l.707-.707M3 12h1M4.636 4.636l.707.707"
-                />
-              </svg>
-            ) : (
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                />
-              </svg>
-            )}
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            aria-label="Toggle navigation menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex items-center justify-center rounded-lg bg-surface-container p-2 text-on-surface transition-all duration-200 hover:bg-surface-container-high hover:text-primary active:scale-95 md:hidden"
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="flex h-9 w-9 items-center justify-center rounded-sm border border-outline-variant text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             {menuOpen ? (
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 6l12 12M6 18L18 6"
-                />
-              </svg>
+              <X size={18} aria-hidden="true" />
             ) : (
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
+              <Menu size={18} aria-hidden="true" />
             )}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="border-t border-outline-variant/20 bg-surface/95 px-4 py-3 backdrop-blur-md md:hidden">
-          <div className="flex flex-col gap-1">
-            {LINKS.map((link) => (
+        <div
+          id="mobile-navigation"
+          className="border-t border-outline-variant bg-background px-5 py-4 xl:hidden sm:px-8"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col">
+            {navItems.map((item) => (
               <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={() => handleNavigation(link.id)}
-                className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                  active === link.id
-                    ? "bg-primary/10 text-primary"
-                    : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                key={item.id}
+                href={item.href}
+                aria-current={activeId === item.id ? "location" : undefined}
+                onClick={closeMenu}
+                className={`border-b border-outline-variant py-3 text-sm transition-colors ${
+                  activeId === item.id
+                    ? "text-primary"
+                    : "text-on-surface hover:text-primary"
                 }`}
               >
-                {link.label}
+                {item.label}
               </a>
             ))}
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }
+
+export default Navbar;

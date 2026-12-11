@@ -1,20 +1,20 @@
 import React from "react";
-import { PORTFOLIO_PRESCRIPTO} from "../../../contants/links";
-import Footer from "../../Footer";
+import { Link } from "react-router-dom";
+import { PRESCRIPTO_URL } from "../../../contants/links";
 import prescriptodb from "../../../Assets/prescriptodb.png";
 import prescriptosys from "../../../Assets/prescriptosys.png";
 
 const PrescriptoCaseStudy = () => {
   return (
-    <div className="min-h-screen bg-background text-on-surface dark:text-slate-100">
+    <div className="min-h-screen bg-background text-on-surface">
    <div className="mx-auto max-w-6xl px-4 py-8 pt-8 md:px-8 lg:px-12">
-  <a
-    href="/#projects"
-    className="mb-8 inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+  <Link
+    to="/#projects"
+    className="mb-8 inline-flex items-center rounded-md border border-outline-variant/50 bg-surface-container-low px-4 py-2 text-sm text-on-surface-variant transition hover:border-secondary hover:text-on-surface"
   >
-    ← Go Back
-  </a>
-        <header className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+    ← Back to projects
+  </Link>
+        <header className="mb-10 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
          
           <h1 className="text-3xl font-bold text-on-surface md:text-5xl">Prescripto</h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-on-surface-variant md:text-lg">
@@ -26,9 +26,9 @@ const PrescriptoCaseStudy = () => {
           </p>
         </header>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <section className="mb-10 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">Demo Walkthrough</h2>
-          <div className="overflow-hidden rounded-xl border border-white/10">
+          <div className="overflow-hidden rounded-lg border border-outline-variant/40">
             <iframe
               width="100%"
               height="420"
@@ -43,7 +43,7 @@ const PrescriptoCaseStudy = () => {
         </section>
 
          <section className="mb-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">Frontend</h3>
             <ul className="space-y-3 text-on-surface-variant">
               <li>• React</li>
@@ -53,7 +53,7 @@ const PrescriptoCaseStudy = () => {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">Backend</h3>
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Node.js + Express (ESM)</li>
@@ -67,7 +67,7 @@ const PrescriptoCaseStudy = () => {
         </section>
 
         <section className="mb-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">Key Features</h3>
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Patient registration and profile management</li>
@@ -79,7 +79,7 @@ const PrescriptoCaseStudy = () => {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-surface-container/80 p-6">
+          <div className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6">
             <h3 className="mb-4 text-xl font-semibold text-on-surface">Challenges & Solutions</h3>
             <ul className="space-y-3 text-on-surface-variant">
               <li>• Real-time availability sync between patients and doctors using WebSockets</li>
@@ -91,12 +91,12 @@ const PrescriptoCaseStudy = () => {
           </div>
         </section>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <section className="mb-10 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">System Architecture</h2>
           <p className="mb-6 text-on-surface-variant">
             The system follows a client-server architecture with a React frontend communicating with a Node.js/Express backend via RESTful APIs. JWT authentication secures user sessions, while Stripe handles secure payment processing. Cloudinary manages doctor profile images, and Nodemailer sends automated appointment confirmations and reminders.
           </p>
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30 flex items-center justify-center p-4">
+          <div className="overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-low flex items-center justify-center p-4">
             <img
               src={prescriptosys}
               alt="System Architecture Diagram"
@@ -105,12 +105,12 @@ const PrescriptoCaseStudy = () => {
           </div>
         </section>
 
-        <section className="mb-10 rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <section className="mb-10 rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-4 text-2xl font-semibold text-on-surface">Database Diagram</h2>
           <p className="mb-6 text-on-surface-variant">
             The database schema includes collections for Users (patients and doctors), Appointments, Doctor Availability Slots, Payments, and Notifications. Relationships maintain referential integrity for appointment bookings and payment records across the system.
           </p>
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30 flex items-center justify-center p-4">
+          <div className="overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-low flex items-center justify-center p-4">
             <img
               src={prescriptodb}
               alt="Database Diagram"
@@ -119,14 +119,14 @@ const PrescriptoCaseStudy = () => {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-surface-container/80 p-6 md:p-8">
+        <section className="rounded-xl border border-outline-variant/40 bg-surface-container/80 p-6 md:p-8">
           <h2 className="mb-5 text-2xl font-semibold text-on-surface">Project Links</h2>
           <div className="flex flex-wrap gap-4">
             <a
-              href={PORTFOLIO_PRESCRIPTO}
+              href={PRESCRIPTO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary transition hover:opacity-90"
+              className="inline-flex items-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-on-secondary transition hover:opacity-90"
             >
               Live Site
             </a>
@@ -134,15 +134,14 @@ const PrescriptoCaseStudy = () => {
               href="https://github.com/dev-amber/prescripto"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:border-primary/40 hover:text-on-surface"
+              className="inline-flex items-center rounded-md border border-outline-variant/50 bg-surface-container-low px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:border-secondary hover:text-on-surface"
             >
-              GitHub Repository
+              GitHub 
             </a>
           </div>
         </section>
       </div>
 
-      <Footer />
     </div>
   );
 };
